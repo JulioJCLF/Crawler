@@ -1,7 +1,4 @@
-/* Hallmark · shape: Workbench · genre: modern-minimal · theme: Hunting (Preserved Brand Colors) · redesign: full
- * hero: Stage · nav: edge-aligned · footer: mast · imagery: the product · signature: corner-ticks
- * axes: dark/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, tightened hero copy */
+/* Tema Hunting minimalista (REQ-029): cores tiradas da logo — oliva, caqui e creme. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -12,6 +9,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-khaki: var(--khaki);
+  --font-brand: var(--font-saira), "Saira Condensed", ui-sans-serif, sans-serif;
   --color-foreground: var(--foreground);
   --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
@@ -49,67 +48,64 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius: 6px;
+  --radius: 4px;
 }
 
 :root {
-  --background: #0c0e0c;
+  --background: #0d0f0b;
   --foreground: #f3efe1;
-  --card: #131713;
+  --card: #141710;
   --card-foreground: #f3efe1;
-  --popover: #181d18;
+  --popover: #181c14;
   --popover-foreground: #f3efe1;
-  --primary: #696f3c;
+  /* Oliva escuro da logo */
+  --primary: #5f6b31;
   --primary-foreground: #f3efe1;
-  --secondary: #1d231b;
+  --secondary: #1b1f16;
   --secondary-foreground: #f3efe1;
-  --muted: #1c221a;
-  --muted-foreground: #8f9889;
-  --accent: #7e8f41;
-  --accent-foreground: #0c0e0c;
-  --destructive: #e55342;
+  --muted: #1b1f16;
+  --muted-foreground: #8a8a76;
+  /* Oliva claro: botão principal (WhatsApp) e estado ativo */
+  --accent: #7b8a3f;
+  --accent-foreground: #0d0f0b;
+  /* Caqui do "Tactical Gear": detalhes, aba ativa, selo de reposição */
+  --khaki: #ab9673;
+  --destructive: #d9503f;
   --destructive-foreground: #ffffff;
-  --border: #2c3528;
-  --input: #151a14;
-  --ring: #7e8f41;
-  --radius: 6px;
+  --border: #23281d;
+  --input: #141710;
+  --ring: #ab9673;
+  --radius: 4px;
 }
 
 /* ==================================
    Theme: Hunting (Cores da Logo)
 ================================== */
 .theme-hunting {
-  --background: #0c0e0c;
+  --background: #0d0f0b;
   --foreground: #f3efe1;
-  
-  --card: #131713;
+  --card: #141710;
   --card-foreground: #f3efe1;
-  
-  --popover: #181d18;
+  --popover: #181c14;
   --popover-foreground: #f3efe1;
-  
-  /* Verde Oliva da Logo (#696f3c) */
-  --primary: #696f3c;
+  /* Oliva escuro da logo */
+  --primary: #5f6b31;
   --primary-foreground: #f3efe1;
-  
-  --secondary: #1d231b;
+  --secondary: #1b1f16;
   --secondary-foreground: #f3efe1;
-  
-  /* Verde Tático de Destaque (Harmonizado com a Logo) */
-  --accent: #7e8f41;
-  --accent-foreground: #0c0e0c;
-  
-  --muted: #1c221a;
-  --muted-foreground: #8f9889;
-  
-  --destructive: #e55342;
+  --muted: #1b1f16;
+  --muted-foreground: #8a8a76;
+  /* Oliva claro: botão principal (WhatsApp) e estado ativo */
+  --accent: #7b8a3f;
+  --accent-foreground: #0d0f0b;
+  /* Caqui do "Tactical Gear": detalhes, aba ativa, selo de reposição */
+  --khaki: #ab9673;
+  --destructive: #d9503f;
   --destructive-foreground: #ffffff;
-  
-  --border: #2c3528;
-  --input: #151a14;
-  --ring: #7e8f41;
-  
-  --radius: 6px;
+  --border: #23281d;
+  --input: #141710;
+  --ring: #ab9673;
+  --radius: 4px;
 }
 
 /* ==================================
@@ -137,6 +133,7 @@
   --border: #e5e7eb;
   --input: #f9fafb;
   --ring: #2563eb;
+  --khaki: #8a7550;
   
   --radius: 6px;
 }

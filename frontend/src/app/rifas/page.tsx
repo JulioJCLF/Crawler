@@ -9,13 +9,14 @@ import {
   CheckCircle2,
   Clock,
   ArrowRight,
-  ShieldCheck,
   ArrowLeft,
   AlertCircle,
   HelpCircle,
 } from "lucide-react";
-import { Logo } from "@/components/layout/Logo";
+import { BrandMark } from "@/components/layout/Logo";
+import { raffleDisplayStats } from "@/lib/raffleStats";
 import { Raffle } from "@/types";
+import { siteConfig } from "@/config/site";
 
 export default function PublicRafflesPage() {
   const [raffles, setRaffles] = useState<Raffle[]>([]);
@@ -48,61 +49,43 @@ export default function PublicRafflesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Header */}
-      <header className="border-b border-border bg-card/80 backdrop-blur sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Voltar ao Catálogo</span>
-            </Link>
-            <div className="h-4 w-px bg-border" />
-            <Logo className="h-8 w-auto object-contain" />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Sorteios pela Loteria Federal
-            </span>
-          </div>
+      <header className="border-b border-border bg-background/90 backdrop-blur-xs sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+          <Link href="/">
+            <BrandMark />
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Voltar ao catálogo</span>
+          </Link>
         </div>
       </header>
 
-      {/* Hero Banner */}
-      <section className="border-b border-border bg-gradient-to-b from-card to-background py-12 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-        <div className="max-w-3xl mx-auto space-y-4 relative z-10">
-          <h1 className="font-heading text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-foreground">
-            RIFA HUNTING
-          </h1>
+      {/* Abertura */}
+      <section className="pt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-3">
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-foreground">Rifas</h1>
+            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl">
+              Sorteios com transparência total. O ganhador sai da extração oficial da{" "}
+              <strong className="text-foreground font-medium">Loteria Federal (Caixa Econômica)</strong>.
+            </p>
+          </div>
 
-          <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
-            Participe dos nossos sorteios exclusivos com transparência total e segurança máxima. 
-            O ganhador é definido com base na extração oficial da <strong>Loteria Federal (Caixa Econômica)</strong>.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 max-w-2xl mx-auto text-left">
-            <div className="p-3 bg-card/60 border border-border rounded-lg">
-              <div className="text-accent font-bold text-xs uppercase font-heading">100% Auditável</div>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                Regra matemática pública baseada nos bilhetes oficiais da Caixa.
-              </p>
-            </div>
-            <div className="p-3 bg-card/60 border border-border rounded-lg">
-              <div className="text-accent font-bold text-xs uppercase font-heading">PIX Direto</div>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                Confirmação ágil com nossos vendedores Matheus e Alexandre via WhatsApp.
-              </p>
-            </div>
-            <div className="p-3 bg-card/60 border border-border rounded-lg">
-              <div className="text-accent font-bold text-xs uppercase font-heading">Cotas Limitadas</div>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                Apenas 100 ou 1000 números para aumentar suas chances de vitória.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+            {[
+              ["100% auditável", "Regra matemática pública baseada nos bilhetes oficiais da Caixa."],
+              ["PIX direto", "Confirmação ágil com nossos vendedores pelo WhatsApp."],
+              ["Cotas limitadas", "Apenas 100 ou 1000 números para aumentar suas chances."],
+            ].map(([title, text]) => (
+              <div key={title} className="border-t border-border pt-3">
+                <div className="text-sm font-medium text-foreground">{title}</div>
+                <p className="text-xs text-muted-foreground mt-1">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -112,16 +95,16 @@ export default function PublicRafflesPage() {
         {loading ? (
           <div className="py-20 text-center space-y-3">
             <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="font-mono text-sm text-muted-foreground">Carregando sorteios disponíveis...</p>
+            <p className="text-sm text-muted-foreground">Carregando sorteios disponíveis...</p>
           </div>
         ) : error ? (
-          <div className="p-6 rounded-xl border border-destructive/40 bg-destructive/10 text-center max-w-md mx-auto space-y-3">
+          <div className="p-6 rounded border border-destructive/40 bg-destructive/10 text-center max-w-md mx-auto space-y-3">
             <AlertCircle className="w-8 h-8 text-destructive mx-auto" />
-            <h3 className="font-heading font-bold uppercase text-foreground">Falha ao Carregar</h3>
-            <p className="text-xs font-mono text-muted-foreground">{error}</p>
+            <h3 className="font-bold text-foreground">Falha ao Carregar</h3>
+            <p className="text-xs text-muted-foreground">{error}</p>
             <button
               onClick={fetchRaffles}
-              className="px-4 py-2 bg-primary text-primary-foreground text-xs font-mono rounded hover:bg-primary/90"
+              className="px-4 py-2 bg-primary text-primary-foreground text-xs rounded hover:bg-primary/90"
             >
               Tentar Novamente
             </button>
@@ -132,20 +115,20 @@ export default function PublicRafflesPage() {
             <section className="space-y-6">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                  <h2 className="font-heading text-xl font-bold uppercase tracking-wider text-foreground">
+                  <div className="w-3 h-3 rounded-full bg-accent animate-pulse" />
+                  <h2 className="text-xl font-bold text-foreground">
                     Sorteios Ativos
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {activeRaffles.length} {activeRaffles.length === 1 ? "ação disponível" : "ações disponíveis"}
                 </span>
               </div>
 
               {activeRaffles.length === 0 ? (
-                <div className="p-10 border border-dashed border-border rounded-xl text-center space-y-2 bg-card/30">
+                <div className="p-10 border border-dashed border-border rounded text-center space-y-2 bg-card/30">
                   <Ticket className="w-8 h-8 text-muted-foreground mx-auto opacity-50" />
-                  <p className="font-heading font-bold text-foreground uppercase text-sm">
+                  <p className="font-bold text-foreground text-sm">
                     Nenhuma rifa ativa no momento
                   </p>
                   <p className="text-xs text-muted-foreground max-w-md mx-auto">
@@ -155,14 +138,7 @@ export default function PublicRafflesPage() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {activeRaffles.map((raffle) => {
-                    const stats = raffle.stats || {
-                      total: raffle.totalQuotas,
-                      available: raffle.totalQuotas,
-                      reserved: 0,
-                      paid: 0,
-                      percentPaid: 0,
-                      percentReserved: 0,
-                    };
+                    const stats = raffleDisplayStats(raffle);
 
                     const primaryImage =
                       raffle.images && raffle.images.length > 0
@@ -174,7 +150,7 @@ export default function PublicRafflesPage() {
                     return (
                       <div
                         key={raffle.id}
-                        className="bg-card border border-border hover:border-accent/50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
+                        className="bg-card border border-border hover:border-accent/50 rounded overflow-hidden hover: transition-all flex flex-col group"
                       >
                         {/* Imagem do Prêmio */}
                         <div className="relative aspect-video bg-muted/40 overflow-hidden flex items-center justify-center">
@@ -187,19 +163,19 @@ export default function PublicRafflesPage() {
                           ) : (
                             <div className="flex flex-col items-center justify-center text-muted-foreground gap-2">
                               <Ticket className="w-12 h-12 stroke-[1.5] text-accent/40" />
-                              <span className="text-[11px] font-mono uppercase">Prêmio Oficial</span>
+                              <span className="text-[11px]">Prêmio Oficial</span>
                             </div>
                           )}
 
                           <div className="absolute top-3 left-3">
-                            <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/10 text-emerald-400 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="px-2.5 py-1 rounded-full bg-background/90 text-foreground text-[11px] font-bold flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                               Ativa
                             </span>
                           </div>
 
                           <div className="absolute top-3 right-3">
-                            <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur border border-white/10 text-white font-mono text-[11px] font-bold">
+                            <span className="px-2.5 py-1 rounded-full bg-background/90 text-foreground text-[11px] font-bold">
                               {raffle.totalQuotas} Cotas
                             </span>
                           </div>
@@ -208,7 +184,7 @@ export default function PublicRafflesPage() {
                         {/* Detalhes */}
                         <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                           <div>
-                            <h3 className="font-heading text-lg font-bold uppercase tracking-tight text-foreground line-clamp-1 group-hover:text-accent transition-colors">
+                            <h3 className="text-lg font-bold text-foreground line-clamp-1 group-hover:text-accent transition-colors">
                               {raffle.title}
                             </h3>
                             <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
@@ -219,26 +195,26 @@ export default function PublicRafflesPage() {
                           {/* Preço e Barra de Progresso */}
                           <div className="space-y-3 pt-2 border-t border-border/50">
                             <div className="flex items-baseline justify-between">
-                              <span className="text-xs font-mono text-muted-foreground uppercase">Valor da cota:</span>
-                              <div className="font-mono text-xl font-bold text-accent">
+                              <span className="text-xs text-muted-foreground">Valor da cota:</span>
+                              <div className="text-xl font-bold text-accent">
                                 R$ {raffle.pricePerQuota.toFixed(2).replace(".", ",")}
                               </div>
                             </div>
 
                             {/* Barra de Progresso */}
                             <div>
-                              <div className="flex justify-between text-[11px] font-mono text-muted-foreground mb-1">
+                              <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
                                 <span>{stats.paid} pagas ({stats.percentPaid}%)</span>
                                 <span>{stats.available} livres</span>
                               </div>
                               <div className="w-full h-2 bg-muted rounded-full overflow-hidden flex">
                                 <div
-                                  className="h-full bg-emerald-500 transition-all"
+                                  className="h-full bg-accent transition-all"
                                   style={{ width: `${stats.percentPaid}%` }}
                                   title={`${stats.percentPaid}% Pagas`}
                                 />
                                 <div
-                                  className="h-full bg-amber-400 transition-all"
+                                  className="h-full bg-khaki transition-all"
                                   style={{ width: `${stats.percentReserved}%` }}
                                   title={`${stats.percentReserved}% Reservadas`}
                                 />
@@ -246,7 +222,7 @@ export default function PublicRafflesPage() {
                             </div>
 
                             {/* Info Loteria Federal */}
-                            <div className="p-2.5 rounded-lg bg-background border border-border text-[11px] font-mono text-muted-foreground flex items-center justify-between">
+                            <div className="p-2.5 rounded bg-background border border-border text-[11px] text-muted-foreground flex items-center justify-between">
                               <div className="flex items-center gap-1.5">
                                 <Calendar className="w-3.5 h-3.5 text-accent" />
                                 <span>Sorteio:</span>
@@ -262,7 +238,7 @@ export default function PublicRafflesPage() {
                           {/* Botão de Ação */}
                           <Link
                             href={`/rifas/${raffle.id}`}
-                            className="w-full py-2.5 px-4 rounded-xl bg-primary text-primary-foreground font-heading text-xs uppercase tracking-wider font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm"
+                            className="w-full py-2.5 px-4 rounded bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group/btn cursor-pointer"
                           >
                             <span>Escolher Meus Números</span>
                             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -280,12 +256,12 @@ export default function PublicRafflesPage() {
               <section className="space-y-6 pt-6">
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <Trophy className="w-4 h-4 text-amber-400" />
-                    <h2 className="font-heading text-xl font-bold uppercase tracking-wider text-foreground">
+                    <Trophy className="w-4 h-4 text-khaki" />
+                    <h2 className="text-xl font-bold text-foreground">
                       Sorteios Concluídos & Vencedores
                     </h2>
                   </div>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     {pastRaffles.length} {pastRaffles.length === 1 ? "concluído" : "concluídos"}
                   </span>
                 </div>
@@ -300,7 +276,7 @@ export default function PublicRafflesPage() {
                     return (
                       <div
                         key={raffle.id}
-                        className="bg-card border border-border rounded-2xl overflow-hidden opacity-95 flex flex-col justify-between"
+                        className="bg-card border border-border rounded overflow-hidden opacity-95 flex flex-col justify-between"
                       >
                         <div className="relative aspect-video bg-muted/40 overflow-hidden flex items-center justify-center">
                           {primaryImage ? (
@@ -310,11 +286,11 @@ export default function PublicRafflesPage() {
                               className="w-full h-full object-cover grayscale-50"
                             />
                           ) : (
-                            <Trophy className="w-12 h-12 text-amber-400/40" />
+                            <Trophy className="w-12 h-12 text-khaki/40" />
                           )}
                           <div className="absolute top-3 right-3">
-                            <span className="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur border border-amber-500/30 text-amber-300 font-mono text-[11px] font-bold uppercase flex items-center gap-1.5">
-                              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                            <span className="px-2.5 py-1 rounded-full bg-background/90 text-khaki text-[11px] font-bold flex items-center gap-1.5">
+                              <Trophy className="w-3.5 h-3.5 text-khaki" />
                               Concluída
                             </span>
                           </div>
@@ -322,22 +298,22 @@ export default function PublicRafflesPage() {
 
                         <div className="p-5 space-y-4">
                           <div>
-                            <h3 className="font-heading text-base font-bold uppercase tracking-tight text-foreground line-clamp-1">
+                            <h3 className="text-base font-bold text-foreground line-clamp-1">
                               {raffle.title}
                             </h3>
-                            <span className="text-[11px] font-mono text-muted-foreground">
+                            <span className="text-[11px] text-muted-foreground">
                               {raffle.totalQuotas} Cotas • R$ {raffle.pricePerQuota.toFixed(2).replace(".", ",")} cada
                             </span>
                           </div>
 
                           {/* Caixa do Vencedor */}
                           {raffle.winnerQuota || raffle.drawResults?.winningQuota ? (
-                            <div className="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 space-y-2">
+                            <div className="p-3.5 rounded to-transparent border border-khaki/30 space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400 font-bold">
+                                <span className="text-[10px] text-khaki font-bold">
                                   Cota Campeã
                                 </span>
-                                <span className="font-mono text-xs text-muted-foreground">
+                                <span className="text-xs text-muted-foreground">
                                   {(raffle.drawnAt || raffle.drawResults?.drawnAt)
                                     ? new Date(raffle.drawnAt || raffle.drawResults!.drawnAt).toLocaleDateString("pt-BR")
                                     : ""}
@@ -345,14 +321,14 @@ export default function PublicRafflesPage() {
                               </div>
 
                               <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-lg bg-amber-500 text-black font-mono font-extrabold text-xl flex items-center justify-center shadow-md">
+                                <div className="w-12 h-12 rounded bg-khaki text-background text-xl flex items-center justify-center">
                                   {raffle.winnerQuota || raffle.drawResults?.winningQuota}
                                 </div>
                                 <div>
-                                  <div className="font-heading font-bold text-sm text-foreground">
+                                  <div className="font-bold text-sm text-foreground">
                                     {raffle.winnerName || raffle.drawResults?.winner?.name || "Participante Contemplado"}
                                   </div>
-                                  <div className="font-mono text-[11px] text-muted-foreground">
+                                  <div className="text-[11px] text-muted-foreground">
                                     {raffle.drawResults
                                       ? `Concurso Caixa #${raffle.drawResults.contestNumber} (${raffle.drawResults.prizeOrigin})`
                                       : raffle.federalLotteryDraw
@@ -363,14 +339,14 @@ export default function PublicRafflesPage() {
                               </div>
                             </div>
                           ) : (
-                            <div className="p-3 rounded-lg bg-muted text-xs font-mono text-muted-foreground text-center">
+                            <div className="p-3 rounded bg-muted text-xs text-muted-foreground text-center">
                               Rifa encerrada
                             </div>
                           )}
 
                           <Link
                             href={`/rifas/${raffle.id}`}
-                            className="block text-center py-2 px-3 rounded-lg border border-border text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
+                            className="block text-center py-2 px-3 rounded border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
                           >
                             Ver Grade Completa e Regras
                           </Link>
@@ -383,17 +359,17 @@ export default function PublicRafflesPage() {
             )}
 
             {/* Como Funciona a Loteria Federal (FAQ / Transparência) */}
-            <section className="p-6 sm:p-8 rounded-2xl bg-card border border-border space-y-5">
+            <section className="border-t border-border pt-8 space-y-5">
               <div className="flex items-center gap-3">
                 <HelpCircle className="w-5 h-5 text-accent" />
-                <h3 className="font-heading text-lg font-bold uppercase tracking-wider text-foreground">
+                <h3 className="text-lg font-bold text-foreground">
                   Como Funciona o Sorteio pela Loteria Federal?
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-muted-foreground leading-relaxed">
                 <div className="space-y-2">
-                  <div className="font-mono font-bold text-foreground uppercase tracking-wider">
+                  <div className="font-bold text-foreground">
                     1. Extração Oficial da Caixa
                   </div>
                   <p>
@@ -403,7 +379,7 @@ export default function PublicRafflesPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="font-mono font-bold text-foreground uppercase tracking-wider">
+                  <div className="font-bold text-foreground">
                     2. Regra de Dezenas / Centenas
                   </div>
                   <p>
@@ -412,7 +388,7 @@ export default function PublicRafflesPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="font-mono font-bold text-foreground uppercase tracking-wider">
+                  <div className="font-bold text-foreground">
                     3. Regra de Cascata (1º ao 5º Prêmio)
                   </div>
                   <p>
@@ -425,12 +401,11 @@ export default function PublicRafflesPage() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-6 px-4 text-center text-xs font-mono text-muted-foreground bg-card/40">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>Hunting World • Catálogo & Ações Táticas</span>
-          <Link href="/" className="hover:text-accent transition-colors">
-            Voltar à Loja Principal
+      <footer className="border-t border-border py-8 text-xs text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span>{siteConfig.brandName} · Rifas</span>
+          <Link href="/" className="hover:text-foreground transition-colors">
+            Voltar ao catálogo
           </Link>
         </div>
       </footer>

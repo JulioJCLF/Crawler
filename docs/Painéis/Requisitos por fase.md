@@ -1,12 +1,12 @@
 ---
 tipo: painel
-gerado_em: 2026-11-05
+gerado_em: 2026-12-02
 tags:
   - crawler/painel
 ---
 # Requisitos por fase
 
-> [!info] Página gerada automaticamente em 2026-11-05. Situação de cada item, organizado pelos blocos de trabalho.
+> [!info] Página gerada automaticamente em 2026-12-02. Situação de cada item, organizado pelos blocos de trabalho.
 
 ## 1 · Crawler
 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 5/5
@@ -75,4 +75,19 @@ tags:
 |---|---|---|
 | [[REQ-025 Extrair e exibir o SKU real dos produtos no catálogo e carrinho]] | 🚀 implementado | must |
 | [[REQ-026 Extrair e exibir página de detalhes do equipamento com descrição, especificações e galeria]] | 🚀 implementado | must |
+
+## 8 · Sem fase definida
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 1/1
+
+| Requisito | Status | Prioridade |
+|---|---|---|
+| [[REQ-029 Rebranding minimalista da vitrine com as cores da logo]] | 🚀 implementado | should |
+
+## — · Sem fase definida
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0/2
+
+| Requisito | Status | Prioridade |
+|---|---|---|
+| [[REQ-027 Configurar cada loja por STORE_ID com dados e painel separados]] | 📝 rascunho | must |
+| [[REQ-028 Vitrine da JJ Airsoft Store com banner, sem destaque de reposição e filtros recolhíveis]] | 📝 rascunho | must |
 

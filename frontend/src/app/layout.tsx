@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Saira_Condensed } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { PricingProvider } from "@/providers/PricingProvider";
@@ -9,6 +9,13 @@ import { siteConfig } from "@/config/site";
 
 const geistMono = Geist_Mono({
   variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+// Fonte do nome da marca (lembra o letreiro da logo). Usada só no wordmark e em títulos curtos.
+const sairaCondensed = Saira_Condensed({
+  variable: "--font-saira",
+  weight: ["700", "800"],
   subsets: ["latin"],
 });
 
@@ -35,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistMono.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${sairaCondensed.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
