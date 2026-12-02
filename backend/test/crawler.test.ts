@@ -86,6 +86,11 @@ describe('Crawler Logic', () => {
       expect(result.categorySlug).toBe('replicas');
     });
 
+    it('peça "FOR <modelo> AEG" não vira réplica só por ter AEG no nome', () => {
+      expect(enforceCategory('ANGRY GUN CNC STOCK ADAPTER KIT FOR KRISS VECTOR AEG & GBBR', 'replicas').categorySlug).toBe('pecas-externas');
+      expect(enforceCategory('G&G PISTON FOR L85 AEG', 'replicas').categorySlug).toBe('pecas-internas');
+    });
+
     it('should not modify parts if they are already in the correct category', () => {
       // The function only targets 'replicas' currently for generic overrides
       const result = enforceCategory('Magazine for M4 AEG', 'pecas-externas');

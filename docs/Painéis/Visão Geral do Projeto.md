@@ -26,9 +26,9 @@ tags:
 
 ## 🕒 Últimas sessões de trabalho
 - [[2026-12-02 - Claude - Rebranding minimalista da vitrine]]
+- [[2026-12-02 - Claude - Peças com AEG no nome fora de Réplicas]]
 - [[2026-11-27 - Claude - Desenho de fontes e lojas separadas para uma segunda vitrine]]
 - [[2026-11-05 - Antigravity - Remocao de credenciais expostas no login e correcao de margem de replicas]]
 - [[2026-11-05 - Antigravity - Pagina de detalhes do equipamento e extracao de descricao e especificacoes no crawler]]
-- [[2026-11-03 - Antigravity - Subtotal no carrinho e remocao de links da arsenal]]
 
 Linha do tempo completa: [[Registro de Mudanças]]

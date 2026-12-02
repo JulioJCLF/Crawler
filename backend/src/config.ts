@@ -152,7 +152,7 @@ export function enforceCategory(name: string, originalCategory: string): { categ
     originalCategory !== "speedsoft" &&
     originalCategory !== "granadas" &&
     (isCompleteReplicaGun(lowerName) ||
-      (lowerName.match(/\baeg\b/) && !lowerName.match(/for aeg|gearbox|part|peça|magazine/i)))
+      (lowerName.match(/\baeg\b/) && !lowerName.match(/\bfor\b|gearbox|part|peça|magazine/i)))
   ) {
     return { categorySlug: "replicas", weight: 100 };
   }
