@@ -1,12 +1,12 @@
 ---
 tipo: painel
-gerado_em: 2026-11-05
+gerado_em: 2026-12-02
 tags:
   - crawler/painel
 ---
 # Requisitos por categoria
 
-> [!info] Página gerada automaticamente em 2026-11-05. Mesma lista, organizada pela categoria de cada item.
+> [!info] Página gerada automaticamente em 2026-12-02. Mesma lista, organizada pela categoria de cada item.
 
 ## Backend (crawler)
 
@@ -33,6 +33,9 @@ tags:
 | [[REQ-022 Busca inteligente multi-termo, sugestões e filtro de preço em reais]] | 🚀 implementado |
 | [[REQ-023 Gestão visual de produtos (cadastro, ocultação e catálogo híbrido)]] | 🚀 implementado |
 | [[REQ-024 Controle de acesso por perfis e recuperação de senha por e-mail]] | 🚀 implementado |
+| [[REQ-027 Configurar cada loja por STORE_ID com dados e painel separados]] | 📝 rascunho |
+| [[REQ-028 Vitrine da JJ Airsoft Store com banner, sem destaque de reposição e filtros recolhíveis]] | 📝 rascunho |
+| [[REQ-029 Rebranding minimalista da vitrine com as cores da logo]] | 🚀 implementado |
 
 ## Automação
 

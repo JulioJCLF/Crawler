@@ -37,85 +37,85 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="flex flex-col h-full bg-card border border-border overflow-hidden transition-colors hover:border-accent">
+    <article className="@container group flex flex-col h-full">
       <Link
         href={`/produto/${product.id}`}
         onClick={handleProductClick}
-        className="relative h-48 md:h-52 bg-muted/20 border-b border-border flex items-center justify-center p-4 group cursor-pointer"
+        className="relative h-48 md:h-56 bg-white rounded flex items-center justify-center p-5 overflow-hidden cursor-pointer"
       >
-        <div className="absolute top-2 left-2 z-10 flex flex-col gap-1">
+        <div className="absolute top-2.5 left-2.5 z-10 flex flex-col items-start gap-1">
           {product.changeType === "new" && (
-            <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border border-accent text-accent bg-accent/10">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-background text-foreground">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
               Novo
             </span>
           )}
           {product.changeType === "restock" && (
-            <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border border-border text-foreground bg-muted">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-background text-foreground">
+              <span className="w-1.5 h-1.5 rounded-full bg-khaki" />
               Restock
             </span>
           )}
           {discountPercentage > 0 && (
-            <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border border-destructive text-destructive bg-destructive/10">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-destructive text-destructive-foreground">
               -{discountPercentage}%
             </span>
           )}
         </div>
-        
+
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img 
-            src={product.image} 
+          <img
+            src={product.image}
             alt={productName}
-            className="object-contain max-h-full max-w-full transition-transform duration-200 group-hover:scale-105"
+            className="object-contain max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.04]"
             loading="lazy"
           />
         ) : (
-          <div className="text-muted-foreground font-mono text-xs tracking-widest">SEM IMAGEM</div>
+          <div className="text-neutral-400 font-mono text-xs tracking-widest">SEM IMAGEM</div>
         )}
       </Link>
-      
-      <div className="p-4 flex-1 flex flex-col gap-2">
-        <h3 className="text-sm font-medium leading-snug line-clamp-2">
+
+      <div className="pt-4 flex-1 flex flex-col gap-1">
+        <h3 className="text-sm font-normal leading-snug line-clamp-2 text-foreground/80">
           <Link
             href={`/produto/${product.id}`}
             onClick={handleProductClick}
-            className="text-left hover:text-accent transition-colors cursor-pointer"
+            className="hover:text-foreground transition-colors cursor-pointer"
           >
-            <span>{productName}</span>
+            {productName}
           </Link>
         </h3>
-        <span className="text-[11px] text-muted-foreground font-mono">REF. {product.sku || product.id} // {product.categoryLabel || product.category}</span>
+        <span className="text-[11px] text-muted-foreground font-mono">REF. {product.sku || product.id} · {product.categoryLabel || product.category}</span>
       </div>
-      
-      <div className="p-4 pt-0 flex flex-col gap-3">
-        <div className="flex justify-between items-baseline w-full">
-          <div className="flex flex-col">
-            {currentBrl ? (
-              <span className="font-mono text-lg font-bold text-accent tabular-nums">{currentBrl.formatted}</span>
-            ) : (
-              <span className="font-mono text-muted-foreground text-sm">Sob Consulta</span>
-            )}
-            {previousBrl && currentBrl && previousBrl.amount > currentBrl.amount && (
-              <span className="font-mono text-xs text-muted-foreground line-through tabular-nums">
-                {previousBrl.formatted}
-              </span>
-            )}
-          </div>
+
+      <div className="pt-3 flex flex-col gap-3.5">
+        <div className="flex items-baseline gap-2 flex-wrap">
+          {currentBrl ? (
+            <span className="text-xl font-semibold tracking-tight tabular-nums">{currentBrl.formatted}</span>
+          ) : (
+            <span className="text-muted-foreground text-sm">Sob Consulta</span>
+          )}
+          {previousBrl && currentBrl && previousBrl.amount > currentBrl.amount && (
+            <span className="text-[13px] text-muted-foreground line-through tabular-nums">
+              {previousBrl.formatted}
+            </span>
+          )}
         </div>
-        
-        <div className="flex w-full gap-2">
-          <button 
+
+        <div className="flex flex-col @[15rem]:flex-row w-full gap-2">
+          <button
             type="button"
             onClick={handleAddToCart}
-            className="flex-1 flex items-center justify-center text-center bg-accent text-accent-foreground font-display text-xs uppercase font-medium py-2 transition-opacity hover:opacity-90 leading-tight border border-accent"
+            className="flex-1 bg-accent text-accent-foreground text-[13px] font-medium px-3 py-2.5 rounded-sm leading-tight transition-opacity hover:opacity-90"
           >
             Pedir via WhatsApp
           </button>
-          
-          <button 
+
+          <button
             type="button"
             onClick={handleAddToCart}
-            className="flex-1 flex items-center justify-center text-center bg-card text-foreground font-display text-xs uppercase font-medium py-2 transition-colors hover:bg-muted border border-border leading-tight"
+            className="whitespace-nowrap text-foreground/80 text-[13px] font-medium px-3 py-2.5 rounded-sm border border-border leading-tight transition-colors hover:border-khaki hover:text-khaki"
           >
             + Carrinho
           </button>

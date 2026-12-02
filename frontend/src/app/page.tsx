@@ -279,9 +279,9 @@ export default function Home() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="font-mono text-xs animate-pulse uppercase tracking-widest text-accent flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-accent" />
-          Estabelecendo conexão...
+        <div className="text-sm animate-pulse text-muted-foreground flex items-center gap-2">
+          <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+          Carregando catálogo…
         </div>
       </div>
     );
@@ -289,8 +289,8 @@ export default function Home() {
 
   if (!snapshot) {
     return (
-      <div className="flex items-center justify-center min-h-screen text-destructive font-mono uppercase text-sm">
-        [ERRO] Falha ao recuperar pacote de dados.
+      <div className="flex items-center justify-center min-h-screen text-destructive text-sm">
+        Não foi possível carregar o catálogo. Tente recarregar a página.
       </div>
     );
   }
@@ -493,29 +493,29 @@ export default function Home() {
           availableBrands={availableBrands}
         />
 
-        <main className={`flex-1 min-w-0 ${layout === 'sidebar' ? 'p-4 md:p-10 md:max-h-screen md:overflow-y-auto' : 'p-4 md:p-6'}`}>
+        <main className={`flex-1 min-w-0 ${layout === 'sidebar' ? 'px-4 py-6 md:px-12 md:py-10 md:max-h-screen md:overflow-y-auto' : 'p-4 md:p-6'}`}>
           <div className="max-w-[1400px] mx-auto">
             {/* Oculta Radar quando há pesquisa ou categoria selecionada */}
             {!search && !selectedCategory && <Radar products={availableProducts} />}
 
-            {/* Quick Category Rail for instantaneous 1-click filtering */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 scrollbar-hide pt-2">
+            {/* Abas de categoria: filtro em 1 clique */}
+            <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide border-b border-border mb-6">
               <Link
                 href="/rifas"
-                className="flex-shrink-0 text-xs font-mono px-3 py-1.5 rounded transition-all border border-amber-500/40 bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:border-amber-400 font-bold flex items-center gap-1.5 shadow-xs"
+                className="flex-shrink-0 text-sm pb-3 -mb-px border-b-2 transition-colors cursor-pointer border-transparent text-khaki hover:text-foreground flex items-center gap-1.5"
               >
-                <Ticket className="w-3.5 h-3.5 text-amber-400" />
+                <Ticket className="w-3.5 h-3.5" />
                 <span>Rifas</span>
               </Link>
               <button
                 onClick={() => handleCategoryChange(null)}
-                className={`flex-shrink-0 text-xs font-mono px-3 py-1.5 rounded transition-all border ${
+                className={`flex-shrink-0 text-sm pb-3 -mb-px border-b-2 transition-colors cursor-pointer ${
                   selectedCategory === null
-                    ? "bg-accent text-accent-foreground border-accent font-bold shadow-xs"
-                    : "bg-card text-muted-foreground border-border hover:border-accent hover:text-foreground"
+                    ? "border-khaki text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Todas ({availableProducts.length})
+                Todas
               </button>
               {MACRO_CATEGORIES.map((cat) => {
                 const active = selectedCategory === cat.slug;
@@ -523,10 +523,10 @@ export default function Home() {
                   <button
                     key={cat.slug}
                     onClick={() => handleCategoryChange(active ? null : cat.slug)}
-                    className={`flex-shrink-0 text-xs font-mono px-3 py-1.5 rounded transition-all border ${
+                    className={`flex-shrink-0 text-sm pb-3 -mb-px border-b-2 transition-colors cursor-pointer ${
                       active
-                        ? "bg-accent text-accent-foreground border-accent font-bold shadow-xs"
-                        : "bg-card text-muted-foreground border-border hover:border-accent hover:text-foreground"
+                        ? "border-khaki text-foreground"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {cat.label}
@@ -541,44 +541,42 @@ export default function Home() {
               onClearAll={handleClearAllFilters}
             />
 
-            <div className="mb-6 flex items-baseline justify-between mt-8 border-b border-border pb-3">
-              <h2 className="font-display font-medium text-2xl tracking-[-0.03em] uppercase text-foreground">
-                Acervo
+            <div className="mb-6 flex items-baseline justify-between mt-6">
+              <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
+                Catálogo
               </h2>
-              <span className="font-mono text-xs text-muted-foreground">
-                [{filteredProducts.length} ITENS INDEXADOS]
+              <span className="text-[13px] text-muted-foreground">
+                {filteredProducts.length} itens
               </span>
             </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6">
               {currentProducts.map((product: any) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
 
             {filteredProducts.length === 0 && (
-              <div className="text-center py-20 text-muted-foreground font-mono text-sm border border-dashed border-border p-8">
-                Nenhum equipamento encontrado na varredura com os filtros atuais.
+              <div className="text-center py-20 text-muted-foreground text-sm">
+                Nenhum equipamento encontrado com os filtros atuais.
               </div>
             )}
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="mt-12 flex justify-center items-center gap-4 border-t border-border pt-6 pb-20">
+              <div className="mt-16 flex justify-center items-center gap-4 pb-16">
                 <button 
                   onClick={() => {
                     setCurrentPage(p => Math.max(1, p - 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   disabled={currentPage === 1}
-                  className="px-5 py-2 bg-card border border-border rounded-none text-xs font-mono uppercase tracking-wider disabled:opacity-30 hover:border-accent hover:text-accent transition-colors text-foreground"
+                  className="px-4 py-2 border border-border rounded-sm text-[13px] disabled:opacity-30 hover:border-khaki hover:text-khaki transition-colors text-foreground cursor-pointer"
                 >
                   &larr; Anterior
                 </button>
-                <div className="font-mono text-xs text-muted-foreground flex items-center gap-1.5 px-3 py-1 bg-muted/40 border border-border">
-                  <span className="text-accent font-medium">PAG {currentPage}</span>
-                  <span>/</span>
-                  <span>{totalPages}</span>
+                <div className="text-[13px] text-muted-foreground tabular-nums">
+                  <span className="text-foreground">{currentPage}</span> de {totalPages}
                 </div>
                 <button 
                   onClick={() => {
@@ -586,27 +584,18 @@ export default function Home() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   disabled={currentPage === totalPages}
-                  className="px-5 py-2 bg-card border border-border rounded-none text-xs font-mono uppercase tracking-wider disabled:opacity-30 hover:border-accent hover:text-accent transition-colors text-foreground"
+                  className="px-4 py-2 border border-border rounded-sm text-[13px] disabled:opacity-30 hover:border-khaki hover:text-khaki transition-colors text-foreground cursor-pointer"
                 >
                   Próxima &rarr;
                 </button>
               </div>
             )}
 
-            <footer className="mt-8 py-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
-              <div>
-                <span>{siteConfig.brandName} Catalog · {availableProducts.length} itens indexados</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <a
-                  href="/admin"
-                  className="hover:text-foreground transition-colors flex items-center gap-1.5 font-bold"
-                >
-                  Gerenciador de Catálogo & Preços
-                </a>
-                <span>·</span>
-                <span>Railway Ready</span>
-              </div>
+            <footer className="py-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+              <span>{siteConfig.brandName} · {availableProducts.length} itens no catálogo</span>
+              <a href="/admin" className="hover:text-foreground transition-colors">
+                Gerenciar catálogo e preços
+              </a>
             </footer>
           </div>
         </main>

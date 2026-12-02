@@ -1,15 +1,17 @@
 ---
 tipo: painel
-gerado_em: 2026-11-05
+gerado_em: 2026-12-02
 tags:
   - crawler/painel
 ---
 # Pedidos de Mudança
 
-> [!info] Página gerada automaticamente em 2026-11-05. Pedidos da equipe e em que pé estão. Como pedir: [[Como Pedir uma Mudança]].
+> [!info] Página gerada automaticamente em 2026-12-02. Pedidos da equipe e em que pé estão. Como pedir: [[Como Pedir uma Mudança]].
 
 | Pedido | Status | Pedido por | Data | Urgência |
 |---|---|---|---|---|
+| [[PM-016 Rebranding minimalista da vitrine]] | 🚀 aplicado | Julio | 2026-12-02 | normal |
+| [[PM-015 Isolar crawlers por fonte e permitir uma segunda vitrine de outra loja]] | 📨 recebido | Julio | 2026-11-27 | normal |
 | [[PM-014 Página de detalhes do equipamento com descrição, especificações e galeria extraídas pelo crawler]] | 🚀 aplicado | Usuário | 2026-11-05 | alta |
 | [[PM-013 Subtotal no carrinho e remoção de links para o site de origem]] | ✅ aprovado | Usuário | 2026-11-03 | alta |
 | [[PM-012 Estrutura para extração e exibição do SKU real dos produtos]] | ✅ aprovado | Usuário | 2026-11-03 | alta |
